@@ -634,13 +634,13 @@ class Program():
         print(f"id_live={live['id_live']} idVideo={live['idVideo']} downloading files has ended with returncode={downloadProcess.returncode} : {logfile}")
         self.writelog(f"id_live={live['id_live']} idVideo={live['idVideo']} downloading files has ended with returncode={downloadProcess.returncode} : {logfile}", 'normal')
         
-        # Check if livestream was in Post-live mode. If true, we try downloading later
-        # String to search : "Video is in Post-Live Manifestless mode" or "does not pass filter (live_status=was_live)"
+        # Check if livestream is in Post-live mode. If true, we try downloading later
+        # String to search : "does not pass filter (live_status=was_live)" // Better than "Video is in Post-Live Manifestless mode"
         is_post_live = False
         if os.path.isfile(logfile):
             with open(logfile, "r", encoding="utf-8") as downloading_log:
                 for line in downloading_log:
-                    if "Video is in Post-Live Manifestless mode" in line:
+                    if "does not pass filter (live_status=was_live)" in line:
                         is_post_live = True
                         print(f"id_live={live['id_live']} idVideo={live['idVideo']} livestream is in post live mode, we try downloading later\nLine={line}")
                         self.writelog(f"id_live={live['id_live']} idVideo={live['idVideo']} livestream is in post live mode, we try downloading later\nLine={line}", 'normal')
